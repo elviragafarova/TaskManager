@@ -17,7 +17,12 @@ public class TaskManager {
     }
 
     public void removeTask(Integer removeId) {
-        Tasks.remove(removeId);
+        Task task = getTaskById(removeId);
+        if (task == null) {
+            System.out.println("Invalid task ID.");
+        } else {
+            Tasks.remove(task);
+        }
     }
 
     public void updateTask(Integer id, String newTitle, String newDescription) {
@@ -41,7 +46,11 @@ public class TaskManager {
 
     public void markCompleted(Integer id) {
         Task task = getTaskById(id);
-        task.markAsCompleted();
+        if (task == null) {
+            System.out.println("Invalid task ID.");
+        } else {
+            task.markAsCompleted();
+        }
     }
 
     public void searchTask(String keyword) {
@@ -65,8 +74,11 @@ public class TaskManager {
 
     public void findById(Integer id) {
         Task task = getTaskById(id);
-        System.out.println(task);
-
+        if (task == null) {
+            System.out.println("Task not found.");
+        } else {
+            System.out.println(task);
+        }
     }
 }
 
